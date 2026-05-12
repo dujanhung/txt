@@ -1,0 +1,29 @@
+start: decl*
+decl: entity
+    | pe_entity
+    | element
+    | attlist
+    | notation
+entity: "<!" "ENTITY" NAME entity_value ">"
+pe_entity: "<!" "ENTITY" "%" NAME entity_value ">"
+element: "<!" "ELEMENT" NAME content_model ">"
+attlist: "<!" "ATTLIST" NAME att* ">"
+notation: "<!" "NOTATION" NAME notation_id ">"
+att: NAME att_value
+entity_value: STRING
+            | system_external
+            | public_external
+notation_id: system_external
+           | public_external
+system_external: "SYSTEM" STRING
+public_external: "PUBLIC" STRING STRING
+content_model: /[^>]+/
+att_value: STRING
+         | NAME
+         | PERCENT_REF
+PERCENT_REF: "%" NAME ";"
+NAME: /[A-Za-z0-9._:-]+/
+STRING: ESCAPED_STRING | /'[^']*'/ | /"[^"]*"/
+%import common.ESCAPED_STRING
+%import common.WS
+%ignore WS
